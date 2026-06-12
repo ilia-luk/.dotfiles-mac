@@ -82,6 +82,7 @@ $env.PATH = ( $env.PATH | split row (char esep)
     | where { |p| $p != $shims_dir }
     | prepend $shims_dir
     | prepend $'($env.HOME)/.cargo/bin'
+    | prepend $'($env.HOME)/.rustup/toolchains/stable-aarch64-apple-darwin/bin'
     | append ~/bin
     | append $'($env.HOME)/.local/bin'
     | append './.venv/bin' 
