@@ -1,12 +1,30 @@
 source ./catppuccin-mocha.nu
 
-$env.PATH = ( $env.PATH | split row (char esep)
-    | prepend '/opt/homebrew/bin'
-    | prepend '/opt/homebrew/sbin'
-    | prepend '/opt/homebrew/opt/postgresql@17/bin'
-    | prepend '/opt/homebrew/opt/curl/bin'
-    | prepend '/Applications/Docker.app/Contents/Resources/bin/' 
+$env.EDITOR = 'nvim'
+
+$env.CARGO_HOME = $"($env.HOME)/.cargo"
+$env.RUSTUP_HOME = $"($env.HOME)/.rustup"
+
+
+let inherited_path = (
+  $env.PATH?
+  | default ""
+  | split row (char esep)
+  | where { |p| $p != "" }
 )
+
+$env.PATH = ([
+  "/opt/homebrew/bin"
+  "/opt/homebrew/opt/rustup/bin"
+  "/opt/homebrew/sbin"
+  "/opt/homebrew/opt/postgresql@17/bin"
+  "/opt/homebrew/opt/curl/bin"
+  "/Applications/Docker.app/Contents/Resources/bin"
+  ($env.HOME | path join ".cargo/bin")
+  ($env.HOME | path join ".local/bin")
+  ($env.HOME | path join "bin")
+] ++ $inherited_path | uniq)
+
 
 $env.config = ($env.config? | default {})
 $env.config.hooks = ($env.config.hooks? | default {})
@@ -149,9 +167,4 @@ $env.config = {
     }
   }
 }
-
-
-
-
-
 
